@@ -1,7 +1,8 @@
-[gd_scene load_steps=5 format=3 uid="uid://d4m8ts3uqcfs4"]
+[gd_scene load_steps=6 format=3 uid="uid://d4m8ts3uqcfs4"]
 
 [ext_resource type="Texture2D" uid="uid://bjm4pfl6w3xeo" path="res://assets/sprites/tileset.png" id="1_80nbo"]
 [ext_resource type="Script" uid="uid://xed1awl0ov2h" path="res://scripts/tile_map_layer.gd" id="2_e2o6t"]
+[ext_resource type="Script" uid="uid://blqucyglenb58" path="res://camera_control.gd" id="3_feb5d"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_e2o6t"]
 texture = ExtResource("1_80nbo")
@@ -28,3 +29,4 @@ source_id = 1
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2(577, 320)
 zoom = Vector2(3, 3)
+script = ExtResource("3_feb5d")
