@@ -1,28 +1,32 @@
-[gd_scene load_steps=6 format=3 uid="uid://d4m8ts3uqcfs4"]
+[gd_scene load_steps=5 format=3 uid="uid://d4m8ts3uqcfs4"]
 
-[ext_resource type="Texture2D" uid="uid://bjm4pfl6w3xeo" path="res://assets/sprites/tileset.png" id="1_80nbo"]
+[ext_resource type="TileSet" uid="uid://biuhhm6qo4dqy" path="res://tiles.tres" id="1_feb5d"]
 [ext_resource type="Script" uid="uid://xed1awl0ov2h" path="res://scripts/tile_map_layer.gd" id="2_e2o6t"]
-[ext_resource type="Script" uid="uid://blqucyglenb58" path="res://camera_control.gd" id="3_feb5d"]
+[ext_resource type="Script" uid="uid://blqucyglenb58" path="res://scripts/camera_control.gd" id="3_feb5d"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_e2o6t"]
-texture = ExtResource("1_80nbo")
-texture_region_size = Vector2i(15, 15)
-0:0/0 = 0
-1:0/0 = 0
-2:0/0 = 0
-3:0/0 = 0
-4:0/0 = 0
-5:0/0 = 0
-6:0/0 = 0
+[sub_resource type="GDScript" id="GDScript_feb5d"]
+script/source = "extends TileMapLayer
 
-[sub_resource type="TileSet" id="TileSet_feb5d"]
-tile_size = Vector2i(15, 15)
-sources/1 = SubResource("TileSetAtlasSource_e2o6t")
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
 
 [node name="game" type="Node2D"]
 
+[node name="PreviewLayer" type="TileMapLayer" parent="."]
+modulate = Color(1, 1, 1, 0.552941)
+tile_set = ExtResource("1_feb5d")
+script = SubResource("GDScript_feb5d")
+
 [node name="TileMapLayer" type="TileMapLayer" parent="."]
-tile_set = SubResource("TileSet_feb5d")
+tile_set = ExtResource("1_feb5d")
 script = ExtResource("2_e2o6t")
 source_id = 1
 
