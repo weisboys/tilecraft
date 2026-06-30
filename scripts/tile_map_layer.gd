@@ -17,17 +17,10 @@ func _process(_delta):
 		preview_layer.set_cell(tile_pos,source_id,tile_atlas_coords)
 		last_preview_tile = tile_pos
 
-func _unhandled_input(event: InputEvent) -> void:
-	var mouse_pos: Vector2 = get_global_mouse_position()
-	
-	var tile_pos: Vector2i = local_to_map(to_local(mouse_pos))
-	
-	if event is InputEventMouseButton and event.is_pressed() and event.button_index == MOUSE_BUTTON_LEFT:
+	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 		set_cell(tile_pos, source_id, tile_atlas_coords)
-		print("tile placed!")
-	elif event is InputEventMouseButton and event.is_pressed() and event.button_index == MOUSE_BUTTON_RIGHT:
+	elif Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
 		set_cell(tile_pos, -1)
-		print("tile deleted!")
 
 func _unhandled_key_input(event):
 	if event.pressed:
