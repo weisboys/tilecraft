@@ -4,7 +4,7 @@ extends TileMapLayer
 @export var tile_atlas_coords: Vector2i = Vector2i(0,0)
 @onready var preview_layer = $"../PreviewLayer"
 
-var tiles = [Vector2i(0,0), Vector2i(1,0)]
+var tiles = [Vector2i(0,0), Vector2i(1,0), Vector2i(2,0)]
 var selected_tile = 0
 var last_preview_tile: Vector2i
 
