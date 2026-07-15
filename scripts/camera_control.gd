@@ -3,7 +3,7 @@ extends Camera2D
 @export var speed: float = 250.0
 @export var zoom_speed: Vector2 = Vector2(0.2,0.2)
 @export var min_zoom: Vector2 = Vector2(0.5,0.5)
-@export var max_zoom: Vector2 = Vector2(5.0,5.0)
+@export var max_zoom: Vector2 = Vector2(8.0,8.0)
 
 var target_zoom: Vector2 = Vector2(1.0,1.0)
 
