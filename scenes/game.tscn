@@ -1,0 +1,49 @@
+[gd_scene load_steps=10 format=3 uid="uid://d4m8ts3uqcfs4"]
+
+[ext_resource type="TileSet" uid="uid://biuhhm6qo4dqy" path="res://tiles.tres" id="1_p57ef"]
+[ext_resource type="Script" uid="uid://xed1awl0ov2h" path="res://scripts/tile_map_layer.gd" id="2_u5sy4"]
+[ext_resource type="Script" uid="uid://c6pcjrq388bo1" path="res://scripts/terrain_definition.gd" id="3_gee14"]
+[ext_resource type="Resource" uid="uid://dcamofhgeduib" path="res://resources/grass.tres" id="4_0tnpc"]
+[ext_resource type="Resource" uid="uid://x2eynbq5uytd" path="res://resources/stone.tres" id="5_vtaks"]
+[ext_resource type="Script" uid="uid://blqucyglenb58" path="res://scripts/camera_control.gd" id="6_kvpfn"]
+[ext_resource type="Script" uid="uid://deafsdi2bvl55" path="res://scenes/world_generator.gd" id="7_gee14"]
+[ext_resource type="PackedScene" uid="uid://dr5wsjwobded2" path="res://scenes/world_chunk.tscn" id="8_0tnpc"]
+
+[sub_resource type="GDScript" id="GDScript_feb5d"]
+script/source = "extends TileMapLayer
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
+
+[node name="game" type="Node2D"]
+
+[node name="PreviewLayer" type="TileMapLayer" parent="."]
+modulate = Color(1, 1, 1, 0.552941)
+z_index = 10
+tile_set = ExtResource("1_p57ef")
+script = SubResource("GDScript_feb5d")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="."]
+tile_set = ExtResource("1_p57ef")
+script = ExtResource("2_u5sy4")
+source_id = 1
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(577, 320)
+zoom = Vector2(3, 3)
+script = ExtResource("6_kvpfn")
+
+[node name="WorldGenerator" type="Node" parent="."]
+script = ExtResource("7_gee14")
+chunk_scene = ExtResource("8_0tnpc")
+terrain_types = Array[ExtResource("3_gee14")]([ExtResource("4_0tnpc"), ExtResource("5_vtaks")])
+
+[node name="Chunks" type="Node2D" parent="WorldGenerator"]

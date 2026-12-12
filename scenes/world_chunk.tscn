@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://dr5wsjwobded2"]
+
+[ext_resource type="Script" uid="uid://bobposj08i5q3" path="res://scenes/world_chunk.gd" id="1_ipgjs"]
+[ext_resource type="TileSet" uid="uid://biuhhm6qo4dqy" path="res://tiles.tres" id="2_r50pt"]
+
+[node name="WorldChunk" type="Node2D"]
+script = ExtResource("1_ipgjs")
+
+[node name="Ground" type="TileMapLayer" parent="."]
+tile_set = ExtResource("2_r50pt")
