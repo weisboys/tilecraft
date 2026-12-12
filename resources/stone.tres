@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="TerrainDefinition" load_steps=2 format=3 uid="uid://x2eynbq5uytd"]
+
+[ext_resource type="Script" uid="uid://c6pcjrq388bo1" path="res://scripts/terrain_definition.gd" id="1_bt4yj"]
+
+[resource]
+script = ExtResource("1_bt4yj")
+terrain_name = "Stone"
+atlas_coords = Vector2i(1, 0)
+minimum_noise_value = 0.03
+metadata/_custom_type_script = "uid://c6pcjrq388bo1"

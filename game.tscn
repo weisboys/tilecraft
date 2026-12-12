@@ -1,8 +1,11 @@
-[gd_scene load_steps=5 format=3 uid="uid://d4m8ts3uqcfs4"]
+[gd_scene load_steps=8 format=3 uid="uid://d4m8ts3uqcfs4"]
 
 [ext_resource type="TileSet" uid="uid://biuhhm6qo4dqy" path="res://tiles.tres" id="1_feb5d"]
 [ext_resource type="Script" uid="uid://xed1awl0ov2h" path="res://scripts/tile_map_layer.gd" id="2_e2o6t"]
 [ext_resource type="Script" uid="uid://blqucyglenb58" path="res://scripts/camera_control.gd" id="3_feb5d"]
+[ext_resource type="Script" uid="uid://c6pcjrq388bo1" path="res://scripts/terrain_definition.gd" id="3_ryrav"]
+[ext_resource type="Resource" uid="uid://dcamofhgeduib" path="res://resources/grass.tres" id="4_eow3j"]
+[ext_resource type="Resource" uid="uid://x2eynbq5uytd" path="res://resources/stone.tres" id="5_j5wjh"]
 
 [sub_resource type="GDScript" id="GDScript_feb5d"]
 script/source = "extends TileMapLayer
@@ -29,6 +32,7 @@ script = SubResource("GDScript_feb5d")
 tile_set = ExtResource("1_feb5d")
 script = ExtResource("2_e2o6t")
 source_id = 1
+terrain_types = Array[ExtResource("3_ryrav")]([ExtResource("4_eow3j"), ExtResource("5_j5wjh")])
 
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2(577, 320)

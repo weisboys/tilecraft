@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="TerrainDefinition" load_steps=2 format=3 uid="uid://dcamofhgeduib"]
+
+[ext_resource type="Script" uid="uid://c6pcjrq388bo1" path="res://scripts/terrain_definition.gd" id="1_t6m6e"]
+
+[resource]
+script = ExtResource("1_t6m6e")
+terrain_name = "Grass"
+atlas_coords = Vector2i(0, 0)
+minimum_noise_value = -1.0
+metadata/_custom_type_script = "uid://c6pcjrq388bo1"
