@@ -41,9 +41,10 @@ position = Vector2(577, 320)
 zoom = Vector2(3, 3)
 script = ExtResource("6_kvpfn")
 
-[node name="WorldGenerator" type="Node" parent="."]
+[node name="WorldGenerator" type="Node" parent="." node_paths=PackedStringArray("camera")]
 script = ExtResource("7_gee14")
 chunk_scene = ExtResource("8_0tnpc")
 terrain_types = Array[ExtResource("3_gee14")]([ExtResource("4_0tnpc"), ExtResource("5_vtaks")])
+camera = NodePath("../Camera2D")
 
 [node name="Chunks" type="Node2D" parent="WorldGenerator"]
