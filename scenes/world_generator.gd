@@ -2,13 +2,14 @@ extends Node
 
 @export var chunk_scene: PackedScene
 @export var chunk_size: int = 32
-@export var generation_radius: int = 1
+@export var generation_buffer: int = 1
 @export var source_id: int = 1
 @export var noise_frequency: float = 0.05
 @export var world_seed: int = 12345
 @export var terrain_types: Array[TerrainDefinition] = []
 @export var camera: Camera2D
 @export var tile_size: int = 15
+@export var chunks_per_frame: int = 1
 
 @onready var chunks: Node2D = $Chunks
 
@@ -17,11 +18,13 @@ var loaded_chunks: Dictionary = {}
 var last_min_chunk: Vector2i
 var last_max_chunk: Vector2i
 var chunk_range_initialized := false
+var generation_queue: Array[Vector2i] = []
 
 
 func _process(_delta):
 	if world_generation_enabled:
 		update_visible_chunks()
+		process_generation_queue()
 
 func generate_world():
 	world_generation_enabled = true
@@ -40,6 +43,7 @@ func delete_world():
 
 	loaded_chunks.clear()
 	chunk_range_initialized = false
+	generation_queue.clear()
 
 func place_tile_at_world_position(world_pos: Vector2, atlas_coords: Vector2i):
 	var chunk_coords = Vector2i(
@@ -93,9 +97,22 @@ func update_visible_chunks():
 	last_max_chunk = max_chunk
 	chunk_range_initialized = true
 	
+	generation_queue.clear()
+	
 	for x in range(min_chunk.x, max_chunk.x + 1):
 		for y in range(min_chunk.y, max_chunk.y + 1):
-			generate_chunk(Vector2i(x, y))
+			var chunk_coords = Vector2i(x, y)
+			
+			if not loaded_chunks.has(chunk_coords):
+				generation_queue.append(chunk_coords)
+
+	#generate chunks outward from camera rather than coordinate order
+	var camera_chunk = camera.global_position / (chunk_size * tile_size)
+	
+	generation_queue.sort_custom(
+		func(a: Vector2i, b: Vector2i) -> bool:
+			return (Vector2(a) + Vector2(0.5, 0.5)).distance_squared_to(camera_chunk) < (Vector2(b) + Vector2(0.5, 0.5)).distance_squared_to(camera_chunk)
+	)
 
 func get_visible_chunk_range() -> Array[Vector2i]:
 	#get the game window size
@@ -118,6 +135,10 @@ func get_visible_chunk_range() -> Array[Vector2i]:
 		floori(world_max.y / chunk_pixel_size)
 	)
 	
+	var buffer = Vector2i(generation_buffer, generation_buffer)
+	min_chunk -= buffer
+	max_chunk += buffer
+	
 	return [min_chunk, max_chunk]
 
 func generate_chunk(chunk_coords: Vector2i):
@@ -134,6 +155,13 @@ func generate_chunk(chunk_coords: Vector2i):
 	new_chunk.generate(chunk_coords,world_seed,noise_frequency,terrain_types,source_id)
 	
 	loaded_chunks[chunk_coords] = new_chunk
+
+func process_generation_queue():
+	for i in range(chunks_per_frame):
+		if generation_queue.is_empty():
+			return
+		var chunk_coords = generation_queue.pop_front()
+		generate_chunk(chunk_coords)
 
 func _unhandled_input(event):
 	if event.is_action_pressed("generate_world"):
