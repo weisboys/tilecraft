@@ -4,7 +4,7 @@ extends Node
 @export var chunk_size: int = 32
 @export var generation_buffer: int = 1
 @export var source_id: int = 1
-@export var noise_frequency: float = 0.05
+@export var noise_frequency: float = 0.005 #old default 0.05
 @export var world_seed: int = 12345
 @export var terrain_types: Array[TerrainDefinition] = []
 @export var camera: Camera2D
