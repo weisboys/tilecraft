@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BiomeDefinition" load_steps=2 format=3 uid="uid://bfgp07dt3cr08"]
+
+[ext_resource type="Script" uid="uid://bsafvimvjx24s" path="res://scripts/biome_definition.gd" id="1_u81sy"]
+
+[resource]
+script = ExtResource("1_u81sy")
+biome_name = "forest"
+minimum_temperature = -0.45
+maximum_temperature = -0.15
+atlas_coords = Vector2i(2, 0)
+metadata/_custom_type_script = "uid://bsafvimvjx24s"

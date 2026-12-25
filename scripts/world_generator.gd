@@ -4,9 +4,9 @@ extends Node
 @export var chunk_size: int = 32
 @export var generation_buffer: int = 1
 @export var source_id: int = 1
-@export var noise_frequency: float = 0.005 #old default 0.05
+@export var temperature_frequency: float = 0.005 #old default 0.05
 @export var world_seed: int = 12345
-@export var terrain_types: Array[TerrainDefinition] = []
+@export var biome_types: Array[BiomeDefinition] = []
 @export var camera: Camera2D
 @export var tile_size: int = 15
 @export var chunks_per_frame: int = 1
@@ -152,7 +152,7 @@ func generate_chunk(chunk_coords: Vector2i):
 		chunk_coords.y * chunk_size * tile_size
 	)
 	
-	new_chunk.generate(chunk_coords,world_seed,noise_frequency,terrain_types,source_id)
+	new_chunk.generate(chunk_coords,world_seed,temperature_frequency,biome_types,source_id)
 	
 	loaded_chunks[chunk_coords] = new_chunk
 

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BiomeDefinition" load_steps=2 format=3 uid="uid://c6t0lgremnqfm"]
+
+[ext_resource type="Script" uid="uid://bsafvimvjx24s" path="res://scripts/biome_definition.gd" id="1_q8p6i"]
+
+[resource]
+script = ExtResource("1_q8p6i")
+biome_name = "wasteland"
+minimum_temperature = 0.55
+maximum_temperature = 1.0
+atlas_coords = Vector2i(5, 0)
+metadata/_custom_type_script = "uid://bsafvimvjx24s"

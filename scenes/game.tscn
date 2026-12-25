@@ -1,13 +1,16 @@
-[gd_scene load_steps=10 format=3 uid="uid://d4m8ts3uqcfs4"]
+[gd_scene load_steps=13 format=3 uid="uid://d4m8ts3uqcfs4"]
 
 [ext_resource type="TileSet" uid="uid://biuhhm6qo4dqy" path="res://tiles.tres" id="1_p57ef"]
 [ext_resource type="Script" uid="uid://xed1awl0ov2h" path="res://scripts/tile_map_layer.gd" id="2_u5sy4"]
-[ext_resource type="Script" uid="uid://c6pcjrq388bo1" path="res://scripts/terrain_definition.gd" id="3_gee14"]
-[ext_resource type="Resource" uid="uid://dcamofhgeduib" path="res://resources/grass.tres" id="4_0tnpc"]
-[ext_resource type="Resource" uid="uid://x2eynbq5uytd" path="res://resources/stone.tres" id="5_vtaks"]
+[ext_resource type="Script" uid="uid://bsafvimvjx24s" path="res://scripts/biome_definition.gd" id="6_dinhu"]
 [ext_resource type="Script" uid="uid://blqucyglenb58" path="res://scripts/camera_control.gd" id="6_kvpfn"]
-[ext_resource type="Script" uid="uid://deafsdi2bvl55" path="res://scenes/world_generator.gd" id="7_gee14"]
+[ext_resource type="Script" uid="uid://deafsdi2bvl55" path="res://scripts/world_generator.gd" id="7_gee14"]
+[ext_resource type="Resource" uid="uid://juukupavbtfp" path="res://resources/biomes/tiaga.tres" id="7_kvuet"]
 [ext_resource type="PackedScene" uid="uid://dr5wsjwobded2" path="res://scenes/world_chunk.tscn" id="8_0tnpc"]
+[ext_resource type="Resource" uid="uid://bfgp07dt3cr08" path="res://resources/biomes/forest.tres" id="8_trtic"]
+[ext_resource type="Resource" uid="uid://cvr62fxayula0" path="res://resources/biomes/grassland.tres" id="9_ir15t"]
+[ext_resource type="Resource" uid="uid://dvvr7jn0co3m1" path="res://resources/biomes/desert.tres" id="10_ca42v"]
+[ext_resource type="Resource" uid="uid://c6t0lgremnqfm" path="res://resources/biomes/wasteland.tres" id="11_rysoc"]
 
 [sub_resource type="GDScript" id="GDScript_feb5d"]
 script/source = "extends TileMapLayer
@@ -40,11 +43,12 @@ source_id = 1
 position = Vector2(577, 320)
 zoom = Vector2(3, 3)
 script = ExtResource("6_kvpfn")
+min_zoom = Vector2(0.1, 0.1)
 
 [node name="WorldGenerator" type="Node" parent="." node_paths=PackedStringArray("camera")]
 script = ExtResource("7_gee14")
 chunk_scene = ExtResource("8_0tnpc")
-terrain_types = Array[ExtResource("3_gee14")]([ExtResource("4_0tnpc"), ExtResource("5_vtaks")])
+biome_types = Array[ExtResource("6_dinhu")]([ExtResource("7_kvuet"), ExtResource("8_trtic"), ExtResource("9_ir15t"), ExtResource("10_ca42v"), ExtResource("11_rysoc")])
 camera = NodePath("../Camera2D")
 
 [node name="Chunks" type="Node2D" parent="WorldGenerator"]
